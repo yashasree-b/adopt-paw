@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fishes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+        
+        /* Color Variables */
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --accent: #ff914d;
+            --accent-dark: #e67e22;
+            --bg-light: #F7F3E9;
+            --text-dark: #2c3e50;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin: 30px 0;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px var(--shadow);
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 25%;
+            border-radius: 2px;
+            transform: scaleX(0);
+            animation: underlineAppear 1s forwards 0.5s;
+        }
+        
+        @keyframes underlineAppear {
+            to { transform: scaleX(1); }
+        }
+        
+        .filter-box {
+            background-color: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .filter-item {
+            display: flex;
+            align-items: center;
+            margin: 5px;
+        }
+        
+        label {
+            font-weight: 600;
+            margin-right: 10px;
+        }
+        
+        .input-box, .select-box {
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            width: 170px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+        }
+        
+        .input-box:focus, .select-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .breed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            perspective: 1000px;
+        }
+        
+        .breed-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px var(--shadow);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                        box-shadow 0.4s ease;
+            overflow: hidden;
+            position: relative;
+            animation: cardAppear 0.5s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px) rotateX(10deg);
+        }
+        
+        @keyframes cardAppear {
+            to { 
+                opacity: 1;
+                transform: translateY(0) rotateX(0); 
+            }
+        }
+        
+        .breed-card:nth-child(odd) {
+            animation-delay: 0.2s;
+        }
+        
+        .breed-card:nth-child(even) {
+            animation-delay: 0.4s;
+        }
+        
+        .breed-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .breed-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .breed-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .breed-card h2 {
+            margin: 15px 0 10px;
+            color: var(--primary);
+        }
+        
+        .breed-info {
+            margin: 10px 0;
+            font-size: 1.1rem;
+        }
+        
+        .price-tag {
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+            margin: 10px 0;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            color: #7f8c8d;
+        }
+        
+        .location::before {
+            content: "📍";
+            margin-right: 5px;
+        }
+        
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-dark);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(230, 126, 34, 0.3);
+        }
+        
+        .btn:hover::before {
+            left: 0;
+        }
+        
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            overflow: auto;
+        }
+        
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        .popup.active {
+            opacity: 1;
+        }
+        
+        .popup.active .popup-content {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .popup h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .popup h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .popup-info {
+            line-height: 1.8;
+            margin: 20px 0;
+            text-align: left;
+            padding: 0 10px;
+        }
+        
+        .popup-info strong {
+            color: var(--primary-dark);
+        }
+        
+        .close-btn {
+            background: var(--accent);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+        }
+        
+        .no-results {
+            grid-column: 1 / -1;
+            font-size: 1.5rem;
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Back to Home link */
+        .back-home {
+            display: inline-block;
+            margin: 30px 0;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .back-home:hover {
+            color: var(--accent-dark);
+            transform: translateX(-5px);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .filter-box {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 15px;
+            }
+            
+            .filter-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .input-box, .select-box {
+                width: 100%;
+                margin-top: 5px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Water Effect Animation */
+        .water-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .bubble {
+            position: absolute;
+            bottom: -30px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: bubble 15s infinite;
+        }
+        
+        @keyframes bubble {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 0.2;
+            }
+            50% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100vh) scale(0);
+                opacity: 0;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="water-effect" id="waterEffect"></div>
+    
+    <h1>Tropical Fishes</h1>
+    
+    <div class="filter-box">
+        <div class="filter-item">
+            <label for="priceFilter">Price (INR):</label>
+            <input type="number" id="priceFilter" placeholder="Enter max price" class="input-box">
+        </div>
+        
+        <div class="filter-item">
+            <label for="cityFilter">City:</label>
+            <select id="cityFilter" class="select-box">
+                <option value="">All Cities</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Pune">Pune</option>
+            </select>
+        </div>
+        
+        <div class="filter-item">
+            <label for="breedFilter">Breed:</label>
+            <select id="breedFilter" class="select-box">
+                <option value="">All Breeds</option>
+            </select>
+        </div>
+        
+        <button class="btn" onclick="applyFilter()">Find My Fish</button>
+    </div>
+    
+    <div class="breed-grid" id="breedGrid"></div>
+    
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <h2 id="popupTitle"></h2>
+            <div id="popupInfo" class="popup-info"></div>
+            <button class="close-btn" onclick="closePopup()">Close</button>
+        </div>
+    </div>
+    
+    <a href="homepage.html" class="back-home">← Back to Home</a>
+    
+    <script>
+        const breeds = {
+            "Goldfish": {
+                price: 2000,
+                city: "Delhi",
+                img: "C:\\Users\\yasha\\Desktop\\cat\\1.3.jpg",
+                info: "<strong>Name:</strong> Goldie<br><strong>Age:</strong> 5 years <br><strong>Life expectancy:</strong> 12+ years<br><strong>Food:</strong> Nuts, flakes, cooked peas<br><strong>Nature:</strong> peaceful and calm."
+            },
+            "Carps": {
+                price: 5000,
+                city: "Bangalore",
+                img: "C:\\Users\\yasha\\Desktop\\cat\\2.3.jpg",
+                info: "<strong>Name:</strong> Aquaman<br><strong>Age:</strong> 3 years <br><strong>Life expectancy:</strong> 20+ years<br><strong>Food:</strong> Blanched peas, lettuce, spinach, or zucchini<br><strong>Nature:</strong> social and friendly."
+            },
+            "Angelfish": {
+                price: 1500,
+                city: "Hyderabad",
+                img: "C:\\Users\\yasha\\Desktop\\cat\\3.3.jpg",
+                info: "<strong>Name:</strong> Wonder<br><strong>Age:</strong> 4 years <br><strong>Life expectancy:</strong> 9-10 years<br><strong>Food:</strong> Bloodworms, brine shrimp, and daphnia are favorites<br><strong>Nature:</strong> quiet, gentle, sophisticated."
+            },
+            "Livebearer": {
+                price: 4000,
+                city: "Mumbai",
+                img: "C:\\Users\\yasha\\Desktop\\cat\\4.3.jpg",
+                info: "<strong>Name:</strong> Bonbon<br><strong>Age:</strong> 3 years <br><strong>Life expectancy:</strong> 10 years<br><strong>Food:</strong> peas, pellets, fruits<br><strong>Nature:</strong> adaptable, intelligent."
+            },
+            "Premium Goldfish": {
+                price: 1300,
+                city: "Bangalore",
+                img: "C:\\Users\\yasha\\Desktop\\cat\\5.3.jpg",
+                info: "<strong>Name:</strong> Spark<br><strong>Age:</strong> 2 years <br><strong>Life expectancy:</strong> 10 years<br><strong>Food:</strong> lettuce, spinach, small pieces of orange <br><strong>Nature:</strong> sweet, quiet, gentle."
+            },
+            "Marble Angelfish": {
+                price: 2500,
+                city: "Pune",
+                img: "C:\\Users\\yasha\\Desktop\\cat\\6.3.jpg",
+                info: "<strong>Name:</strong> Starlight<br><strong>Age:</strong> 1 year <br><strong>Life expectancy:</strong> 10-12 years<br><strong>Food:</strong> Flake or Pellet Food: High-quality fish food designed for angelfish <br><strong>Nature:</strong> graceful, elegant, calm"
+            },
+            "Fancy Livebearer": {
+                price: 3000,
+                city: "Chennai",
+                img: "C:\\Users\\yasha\\Desktop\\cat\\7.3.jpg",
+                info: "<strong>Name:</strong> Bruno<br><strong>Age:</strong> 4 years <br><strong>Life expectancy:</strong> 9+ years<br><strong>Food:</strong> almonds, carrots, green peas <br><strong>Nature:</strong> loving, sweet, friendly, serene."
+            }
+        };
+        
+        function populateBreeds() {
+            const breedGrid = document.getElementById("breedGrid");
+            const breedSelect = document.getElementById("breedFilter");
+            breedGrid.innerHTML = "";
+            breedSelect.innerHTML = '<option value="">All Breeds</option>';
+            
+            Object.keys(breeds).forEach((breed, index) => {
+                let option = document.createElement("option");
+                option.value = breed;
+                option.textContent = breed;
+                breedSelect.appendChild(option);
+                
+                let card = document.createElement("div");
+                card.classList.add("breed-card");
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+                    <img src="${breeds[breed].img}" alt="${breed}">
+                    <h2>${breed}</h2>
+                    <div class="price-tag">₹${breeds[breed].price.toLocaleString()}</div>
+                    <div class="location">${breeds[breed].city}</div>
+                    <button class="btn" onclick="showPopup('${breed}')">View Details</button>
+                `;
+                breedGrid.appendChild(card);
+            });
+            
+            // Create bubbles for water effect
+            createBubbles();
+        }
+        
+        function applyFilter() {
+            const price = document.getElementById("priceFilter").value;
+            const city = document.getElementById("cityFilter").value;
+            const breed = document.getElementById("breedFilter").value;
+            const breedGrid = document.getElementById("breedGrid");
+            breedGrid.innerHTML = "";
+            
+            let resultCount = 0;
+            
+            Object.keys(breeds).forEach((b, index) => {
+                if ((price === "" || breeds[b].price <= price) && 
+                    (city === "" || breeds[b].city === city) && 
+                    (breed === "" || b === breed)) {
+                        resultCount++;
+                        let card = document.createElement("div");
+                        card.classList.add("breed-card");
+                        card.style.animationDelay = `${index * 0.1}s`;
+                        card.innerHTML = `
+                            <img src="${breeds[b].img}" alt="${b}">
+                            <h2>${b}</h2>
+                            <div class="price-tag">₹${breeds[b].price.toLocaleString()}</div>
+                            <div class="location">${breeds[b].city}</div>
+                            <button class="btn" onclick="showPopup('${b}')">View Details</button>
+                        `;
+                        breedGrid.appendChild(card);
+                }
+            });
+            
+            if (resultCount === 0) {
+                breedGrid.innerHTML = "<div class='no-results'>No fish breeds matching your criteria. Try adjusting your filters!</div>";
+            }
+        }
+        
+        function showPopup(breed) {
+            const popup = document.getElementById("popup");
+            document.getElementById("popupTitle").textContent = breed;
+            document.getElementById("popupInfo").innerHTML = breeds[breed].info;
+            popup.style.display = "block";
+            setTimeout(() => {
+                popup.classList.add("active");
+            }, 10);
+            document.body.style.overflow = "hidden";
+        }
+        
+        function closePopup() {
+            const popup = document.getElementById("popup");
+            popup.classList.remove("active");
+            setTimeout(() => {
+                popup.style.display = "none";
+            }, 300);
+            document.body.style.overflow = "auto";
+        }
+        
+        function createBubbles() {
+            const waterEffect = document.getElementById("waterEffect");
+            const bubbleCount = 15;
+            
+            for (let i = 0; i < bubbleCount; i++) {
+                const bubble = document.createElement("div");
+                bubble.classList.add("bubble");
+                
+                // Random size between 20px and 60px
+                const size = Math.random() * 40 + 20;
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                
+                // Random position
+                const left = Math.random() * 100;
+                bubble.style.left = `${left}%`;
+                
+                // Random duration between 10s and 25s
+                const duration = Math.random() * 15 + 10;
+                bubble.style.animationDuration = `${duration}s`;
+                
+                // Random delay
+                const delay = Math.random() * 15;
+                bubble.style.animationDelay = `${delay}s`;
+                
+                waterEffect.appendChild(bubble);
+            }
+        }
+        
+        // Add event listeners
+        document.addEventListener("DOMContentLoaded", () => {
+            populateBreeds();
+            
+            // Close popup when clicking outside content
+            document.getElementById("popup").addEventListener("click", (e) => {
+                if (e.target.id === "popup") {
+                    closePopup();
+                }
+            });
+            
+            // Add Enter key support for price filter
+            document.getElementById("priceFilter").addEventListener("keypress", (e) => {
+                if (e.key === "Enter") {
+                    applyFilter();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

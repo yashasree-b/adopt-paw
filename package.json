@@ -1,0 +1,19 @@
+{
+  "name": "u8",
+  "version": "1.0.0",
+  "main": "main.js",
+  "dependencies": {
+    "electron": "^28.3.3"
+  },
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron-packager": "^17.1.2"
+  }
+}

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rabbit Breeds</title>
+    <style>
+     /* Color Variables */
+     :root {
+            --primary: #8e44ad;
+            --primary-dark: #6c3483;
+            --accent: #ff914d;
+            --accent-dark: #e67e22;
+            --bg-light: #F7F3E9;
+            --text-dark: #2c3e50;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --dusky: #5d4037; /* Adding dusky color for the active state */
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Background pattern */
+        .pattern-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--shadow) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin: 30px 0;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px var(--shadow);
+            position: relative;
+            display: inline-block;
+            animation: titleBounce 1s ease forwards;
+        }
+        
+        @keyframes titleBounce {
+            0% { transform: translateY(-50px); opacity: 0; }
+            60% { transform: translateY(10px); }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            width: 0%;
+            height: 4px;
+            background: var(--accent);
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+            animation: titleLine 1.5s ease forwards 0.5s;
+        }
+        
+        @keyframes titleLine {
+            to { width: 100%; }
+        }
+        
+        .filter-box {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px var(--shadow);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            animation: slideIn 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Glow effect on filter box */
+        .filter-box::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0;
+            z-index: 1;
+            animation: glowEffect 8s infinite linear;
+            pointer-events: none;
+        }
+        
+        @keyframes glowEffect {
+            0% { transform: rotate(0deg); opacity: 0; }
+            25% { opacity: 0.5; }
+            50% { opacity: 0; }
+            75% { opacity: 0.5; }
+            100% { transform: rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateY(-30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        .filter-item {
+            display: flex;
+            align-items: center;
+            margin: 5px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        label {
+            font-weight: 600;
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .input-box, .select-box {
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            width: 170px;
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+            background-color: white;
+        }
+        
+        .input-box:focus, .select-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.2);
+        }
+        
+        .breed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            perspective: 1000px;
+        }
+        
+        .breed-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px var(--shadow);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            overflow: hidden;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s forwards;
+            animation-delay: calc(var(--index) * 0.1s);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Ribbon effect on card */
+        .breed-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40px;
+            height: 40px;
+            background: var(--accent);
+            border-bottom-left-radius: 10px;
+            transition: all 0.3s ease;
+            clip-path: polygon(100% 0, 100% 100%, 0 0);
+            z-index: 1;
+            opacity: 0.8;
+        }
+        
+        .breed-card:hover {
+            transform: translateY(-15px) rotateX(5deg);
+            box-shadow: 0 20px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .breed-card:hover::before {
+            width: 60px;
+            height: 60px;
+        }
+        
+        .breed-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.5s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 0;
+        }
+        
+        .breed-card img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 70%, rgba(0, 0, 0, 0.3));
+            border-radius: 10px;
+            z-index: 1;
+        }
+        
+        .breed-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .breed-card h2 {
+            margin: 15px 0 10px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 1.3rem;
+        }
+        
+        .price-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin: 10px 0;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .price-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .breed-card:hover .price-tag::before {
+            animation: priceSweep 1s forwards;
+        }
+        
+        @keyframes priceSweep {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .location {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin: 10px 0;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+        
+        .location::before {
+            content: "📍";
+        }
+        
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--accent-dark);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: -1;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(230, 126, 34, 0.3);
+        }
+        
+        .btn:hover::before {
+            width: 100%;
+        }
+        
+        /* Back to Home Button Styles */
+        .back-home {
+            display: inline-block;
+            margin: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--accent) !important;
+            text-decoration: none !important;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .back-home:hover {
+            color: var(--accent-dark) !important;
+        }
+        
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            overflow: auto;
+            backdrop-filter: blur(5px);
+        }
+        
+        .popup-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 90%;
+            max-width: 500px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 2px solid var(--primary);
+        }
+        
+        .popup.active {
+            opacity: 1;
+        }
+        
+        .popup.active .popup-content {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .popup h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .popup h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .popup-info {
+            line-height: 1.8;
+            margin: 25px 0;
+            text-align: left;
+            padding: 0 10px;
+            font-size: 1.1rem;
+        }
+        
+        .popup-info strong {
+            color: var(--primary-dark);
+        }
+        
+        .close-btn {
+            background: var(--accent);
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .close-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: var(--accent-dark);
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+        
+        .close-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(230, 126, 34, 0.3);
+        }
+        
+        .close-btn:hover::before {
+            width: 100%;
+        }
+        
+        .no-results {
+            grid-column: 1 / -1;
+            font-size: 1.5rem;
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+            padding: 30px;
+            border-radius: 10px;
+            animation: fadeIn 0.5s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .no-results::before {
+            content: "🐰";
+            font-size: 3rem;
+            animation: hopAnimation 1s infinite alternate ease-in-out;
+        }
+        
+        @keyframes hopAnimation {
+            from { transform: translateY(0); }
+            to { transform: translateY(-10px); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Carrot floating animations */
+        .carrot {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.3;
+            animation: float 15s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .filter-box {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 15px;
+            }
+            
+            .filter-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .input-box, .select-box {
+                width: 100%;
+                margin-top: 5px;
+                margin-left: 0;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="pattern-bg"></div>
+    <div id="carrotContainer"></div>
+    
+    <h1>Rabbit Breeds</h1>
+    
+    <div class="filter-box">
+        <div class="filter-item">
+            <label for="priceFilter">Price (INR):</label>
+            <input type="number" id="priceFilter" placeholder="Enter max price" class="input-box">
+        </div>
+        
+        <div class="filter-item">
+            <label for="cityFilter">City:</label>
+            <select id="cityFilter" class="select-box">
+                <option value="">All Cities</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Pune">Pune</option>
+            </select>
+        </div>
+        
+        <div class="filter-item">
+            <label for="breedFilter">Breed:</label>
+            <select id="breedFilter" class="select-box">
+                <option value="">All Breeds</option>
+            </select>
+        </div>
+        
+        <button class="btn" onclick="applyFilter()">Find My Bunny</button>
+    </div>
+    
+    <div class="breed-grid" id="breedGrid"></div>
+    
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <h2 id="popupTitle"></h2>
+            <div id="popupInfo" class="popup-info"></div>
+            <button class="close-btn" onclick="closePopup()">Close</button>
+        </div>
+    </div>
+    
+    <a href="homepage.html" class="back-home">← Back to Home</a>
+    
+    <script>
+        const breeds = {
+            "Florida White Rabbit": {
+                price: 20000,
+                city: "Delhi",
+                img: "C:\\Users\\yasha\\Desktop\\cat\\1.1.jpg",
+                info: "<strong>Name:</strong> Snowball<br><strong>Age:</strong> 2 years <br><strong>Life expectancy:</strong> 8+ years<br><strong>Food:</strong> Hay, leafy greens, pellets<br><strong>Nature:</strong> Sweet, charming."
+            },
+            "European Rabbit": {
+                price: 35000,
+                city: "Bangalore",
+                img: "C:\\Users\\yasha\\Desktop\\cat\\2.1.jpg",
+                info: "<strong>Name:</strong> Pebbles<br><strong>Age:</strong> 3 years <br><strong>Life expectancy:</strong> 10-12 years<br><strong>Food:</strong> nuts, spinach, peas<br><strong>Nature:</strong> gentle, expressive, friendly."
+            },
+            "Pygmy Rabbit": {
+                price: 10000,
+                city: "Hyderabad",
+                img: "C:\\Users\\yasha\\Desktop\\cat\\3.1.jpg",
+                info: "<strong>Name:</strong> Chester<br><strong>Age:</strong> 1 year <br><strong>Life expectancy:</strong> 11+ years<br><strong>Food:</strong> berries, kale, pellets<br><strong>Nature:</strong> energetic, jolly, playful."
+            },
+            "Polish Rabbit": {
+                price: 40000,
+                city: "Mumbai",
+                img: "C:\\Users\\yasha\\Desktop\\cat\\4.1.jpg",
+                info: "<strong>Name:</strong> Rudy<br><strong>Age:</strong> 2 years <br><strong>Life expectancy:</strong> 9-12 years<br><strong>Food:</strong> kale, spinach, radish, carrots<br><strong>Nature:</strong> charming, playful, jolly."
+            },
+            "American Rabbits": {
+                price: 50000,
+                city: "Chennai",
+                img: "C:\\Users\\yasha\\Desktop\\cat\\5.1.jpg",
+                info: "<strong>Names:</strong> Salt and Pepper<br><strong>Age:</strong> 1 year <br><strong>Life expectancy:</strong> 8-11 years<br><strong>Food:</strong> almonds, pellets, leafy greens<br><strong>Nature:</strong> energetic, social, vibrant."
+            }
+        };
+        
+        function populateBreeds() {
+            const breedGrid = document.getElementById("breedGrid");
+            const breedSelect = document.getElementById("breedFilter");
+            breedGrid.innerHTML = "";
+            breedSelect.innerHTML = '<option value="">All Breeds</option>';
+            
+            Object.keys(breeds).forEach((breed, index) => {
+                let option = document.createElement("option");
+                option.value = breed;
+                option.textContent = breed;
+                breedSelect.appendChild(option);
+                
+                let card = document.createElement("div");
+                card.classList.add("breed-card");
+                card.style.setProperty('--index', index);
+                card.innerHTML = `
+                    <img src="${breeds[breed].img}" alt="${breed}">
+                    <h2>${breed}</h2>
+                    <div class="price-tag">₹${breeds[breed].price.toLocaleString()}</div>
+                    <div class="location">${breeds[breed].city}</div>
+                    <button class="btn" onclick="showPopup('${breed}')">Meet Me</button>
+                `;
+                breedGrid.appendChild(card);
+            });
+            
+            // Create floating carrots
+            createCarrots();
+        }
+        
+        function createCarrots() {
+            const carrotContainer = document.getElementById("carrotContainer");
+            const carrotCount = 10;
+            
+            for (let i = 0; i < carrotCount; i++) {
+                const carrot = document.createElement("div");
+                carrot.classList.add("carrot");
+                carrot.style.backgroundImage = "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"%23e67e22\" stroke-width=\"2\"><path d=\"M12 2a3 3 0 0 0-3 3c0 3 4 4 4 11h-4\"/><path d=\"M10 12c.5 1.5 2 2 3 3 1 1 1.5 3 1 5\"/><path d=\"M12 17c1 1 4 1 4 1\"/></svg>')";
+                carrot.style.left = Math.random() * 100 + "vw";
+                carrot.style.animationDuration = 10 + Math.random() * 20 + "s";
+                carrot.style.animationDelay = Math.random() * 5 + "s";
+                carrotContainer.appendChild(carrot);
+            }
+        }
+        
+        function applyFilter() {
+            const price = document.getElementById("priceFilter").value;
+            const city = document.getElementById("cityFilter").value;
+            const breed = document.getElementById("breedFilter").value;
+            const breedGrid = document.getElementById("breedGrid");
+            breedGrid.innerHTML = "";
+            
+            let resultCount = 0;
+            
+            Object.keys(breeds).forEach((b, index) => {
+                if ((price === "" || breeds[b].price <= price) && 
+                    (city === "" || breeds[b].city === city) && 
+                    (breed === "" || b === breed)) {
+                        resultCount++;
+                        let card = document.createElement("div");
+                        card.classList.add("breed-card");
+                        card.style.setProperty('--index', index);
+                        card.innerHTML = `
+                            <img src="${breeds[b].img}" alt="${b}">
+                            <h2>${b}</h2>
+                            <div class="price-tag">₹${breeds[b].price.toLocaleString()}</div>
+                            <div class="location">${breeds[b].city}</div>
+                            <button class="btn" onclick="showPopup('${b}')">Meet Me</button>
+                        `;
+                        breedGrid.appendChild(card);
+                }
+            });
+            
+            if (resultCount === 0) {
+                breedGrid.innerHTML = "<div class='no-results'>No rabbit breeds matching your criteria.<br>Try adjusting your filters!</div>";
+            }
+        }
+        
+        function showPopup(breed) {
+            const popup = document.getElementById("popup");
+            document.getElementById("popupTitle").textContent = breed;
+            document.getElementById("popupInfo").innerHTML = breeds[breed].info;
+            popup.style.display = "block";
+            setTimeout(() => {
+                popup.classList.add("active");
+            }, 10);
+            document.body.style.overflow = "hidden";
+        }
+        
+        function closePopup() {
+            const popup = document.getElementById("popup");
+            popup.classList.remove("active");
+            setTimeout(() => {
+                popup.style.display = "none";
+            }, 300);
+            document.body.style.overflow = "auto";
+        }
+        
+        // Add event listeners
+        document.addEventListener("DOMContentLoaded", () => {
+            populateBreeds();
+            
+            // Close popup when clicking outside content
+            document.getElementById("popup").addEventListener("click", (e) => {
+                if (e.target.id === "popup") {
+                    closePopup();
+                }
+            });
+            
+            // Add Enter key support for price filter
+            document.getElementById("priceFilter").addEventListener("keypress", (e) => {
+                if (e.key === "Enter") {
+                    applyFilter();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

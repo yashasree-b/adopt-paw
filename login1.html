@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login/Signup Slide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@500&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Jost', sans-serif;
+      background: linear-gradient(to bottom, #f0825d, #fc9e5b, #feb582);
+    }
+
+    .main {
+      width: 450px;
+      height: 650px;
+      background: url("https://api.placeholder.com/400/320") no-repeat center/cover;
+      border-radius: 10px;
+      box-shadow: 5px 20px 50px #000;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #chk {
+      display: none;
+    }
+
+    .signup, .login {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    label {
+      color: #fff;
+      font-size: 2.3em;
+      justify-content: center;
+      display: flex;
+      margin: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .5s ease-in-out;
+    }
+
+    input {
+      width: 80%;
+      height: 30px;
+      background: #e0dede;
+      justify-content: center;
+      display: flex;
+      margin: 10px auto;
+      padding: 8px;
+      border: none;
+      outline: none;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    input.invalid {
+      border: 2px solid #ff4d4d;
+    }
+
+    .password-error, .confirm-password-error {
+      color: #ff4d4d;
+      font-size: 0.9em;
+      text-align: center;
+      margin-top: -15px;
+      display: none;
+    }
+
+    .password-container {
+      position: relative;
+      width: 80%;
+      margin: 10px auto;
+    }
+
+    input[type="password"], 
+    input[name="pswd"] {
+      width: 100%;
+      padding-right: 35px;
+    }
+
+    .eye-icon {
+      position: absolute;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      cursor: pointer;
+      z-index: 10;
+      color: #bd7434;
+    }
+
+    button {
+      width: 80%;
+      height: 35px;
+      margin: 10px auto;
+      justify-content: center;
+      display: block;
+      color: #fff;
+      background: #c98012;
+      font-size: 1em;
+      font-weight: bold;
+      margin-top: 15px;
+      outline: none;
+      border: none;
+      border-radius: 5px;
+      transition: .2s ease-in;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #b96008;
+    }
+
+    .login {
+      background: #eee;
+      border-radius: 60% / 10%;
+      transform: translateY(-180px);
+      transition: .8s ease-in-out;
+    }
+
+    .login label {
+      color: #da9c32;
+      transform: scale(.6);
+    }
+
+    #chk:checked ~ .login {
+      transform: translateY(-500px);
+    }
+
+    #chk:checked ~ .login label {
+      transform: scale(1);
+    }
+
+    #chk:checked ~ .signup label {
+      transform: scale(.6);
+    }
+
+    .success-message {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px;
+      border-radius: 5px;
+      text-align: center;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      z-index: 1000;
+      width: 90%;
+    }
+
+    .back-home {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95em;
+      transition: color 0.3s;
+    }
+
+    .signup .back-home,
+    .login .back-home {
+      color: #fff;
+    }
+
+    .login .back-home {
+      color: #af892a;
+    }
+
+    .back-home:hover {
+      color: #ccc;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="main">
+    <input type="checkbox" id="chk" aria-hidden="true">
+
+    <!-- Signup form -->
+    <div class="signup">
+      <form id="signup-form">
+        <label for="chk" aria-hidden="true">Sign up</label>
+        <input type="text" name="firstname" id="firstname" placeholder="First Name" required>
+        <input type="text" name="lastname" id="lastname" placeholder="Last Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <div class="password-container">
+          <input type="password" name="pswd" id="signup-password" placeholder="Password" required>
+        </div>
+        <div id="password-error" class="password-error">
+          Password must be at least 8 characters, include 1 uppercase letter, 1 digit, and 1 special character.
+        </div>
+        <div class="password-container">
+          <input type="password" name="confirm-pswd" id="confirm-password" placeholder="Confirm Password" required>
+        </div>
+        <div id="confirm-password-error" class="confirm-password-error">
+          Passwords do not match.
+        </div>
+        <button type="submit">Sign up</button>
+        <a href="homepage.html" class="back-home">← Back to Home</a>
+      </form>
+    </div>
+
+    <!-- Login form -->
+    <div class="login">
+      <form id="login-form">
+        <label for="chk" aria-hidden="true">Login</label>
+        <input type="email" name="email" placeholder="Email" required>
+        <div class="password-container">
+          <input type="password" name="pswd" id="login-password" placeholder="Password" required>
+          <div class="eye-icon" id="toggle-login-password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#6a4498" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+              <g class="eye-open" style="display: none;">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </g>
+              <g class="eye-closed">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+                <line x1="2" y1="2" x2="22" y2="22"></line>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div id="login-password-error" class="password-error">
+          Password must be at least 8 characters, include 1 uppercase letter, 1 digit, and 1 special character.
+        </div>
+        <button type="submit">Login</button>
+        <a href="homepage.html" class="back-home">← Back to Home</a>
+      </form>
+    </div>
+
+    <div class="success-message" id="success-message">
+      You have successfully logged in!
+    </div>
+    <div class="success-message" id="signup-success-message">
+      You have successfully signed up!
+    </div>
+  </div>
+
+  <script>
+    function togglePasswordVisibility(passwordField, toggleIcon) {
+      const eyeOpen = toggleIcon.querySelector('.eye-open');
+      const eyeClosed = toggleIcon.querySelector('.eye-closed');
+
+      toggleIcon.addEventListener('click', () => {
+        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordField.setAttribute('type', type);
+
+        if (type === 'text') {
+          eyeOpen.style.display = 'block';
+          eyeClosed.style.display = 'none';
+        } else {
+          eyeOpen.style.display = 'none';
+          eyeClosed.style.display = 'block';
+        }
+      });
+    }
+
+    function validatePassword(input, errorElement) {
+      if (input.value.length === 0) {
+        input.classList.remove('invalid');
+        errorElement.style.display = 'none';
+        return false;
+      }
+
+      const hasUpperCase = /[A-Z]/.test(input.value);
+      const hasDigit = /\d/.test(input.value);
+      const hasSpecial = /[@$!%*?&#]/.test(input.value);
+      const hasLength = input.value.length >= 8;
+
+      const isValid = hasUpperCase && hasDigit && hasSpecial && hasLength;
+
+      if (!isValid) {
+        input.classList.add('invalid');
+        errorElement.style.display = 'block';
+        return false;
+      } else {
+        input.classList.remove('invalid');
+        errorElement.style.display = 'none';
+        return true;
+      }
+    }
+
+    function validateConfirmPassword(passwordInput, confirmInput, errorElement) {
+      if (confirmInput.value.length === 0) {
+        confirmInput.classList.remove('invalid');
+        errorElement.style.display = 'none';
+        return false;
+      }
+
+      const passwordsMatch = passwordInput.value === confirmInput.value;
+
+      if (!passwordsMatch) {
+        confirmInput.classList.add('invalid');
+        errorElement.style.display = 'block';
+        return false;
+      } else {
+        confirmInput.classList.remove('invalid');
+        errorElement.style.display = 'none';
+        return true;
+      }
+    }
+
+    const signupForm = document.getElementById('signup-form');
+    const signupPasswordInput = document.getElementById('signup-password');
+    const confirmPasswordInput = document.getElementById('confirm-password');
+    const signupPasswordError = document.getElementById('password-error');
+    const confirmPasswordError = document.getElementById('confirm-password-error');
+
+    signupPasswordInput.addEventListener('input', () => {
+      validatePassword(signupPasswordInput, signupPasswordError);
+      validateConfirmPassword(signupPasswordInput, confirmPasswordInput, confirmPasswordError);
+    });
+
+    confirmPasswordInput.addEventListener('input', () => {
+      validateConfirmPassword(signupPasswordInput, confirmPasswordInput, confirmPasswordError);
+    });
+
+    signupForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const isPasswordValid = validatePassword(signupPasswordInput, signupPasswordError);
+      const isConfirmValid = validateConfirmPassword(signupPasswordInput, confirmPasswordInput, confirmPasswordError);
+
+      if (isPasswordValid && isConfirmValid) {
+        showMessage('signup-success-message');
+        signupForm.reset();
+      }
+    });
+
+    const loginForm = document.getElementById('login-form');
+    const loginPasswordInput = document.getElementById('login-password');
+    const loginPasswordError = document.getElementById('login-password-error');
+    const toggleLoginPassword = document.getElementById('toggle-login-password');
+
+    togglePasswordVisibility(loginPasswordInput, toggleLoginPassword);
+
+    loginPasswordInput.addEventListener('input', () => {
+      validatePassword(loginPasswordInput, loginPasswordError);
+    });
+
+    loginForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (validatePassword(loginPasswordInput, loginPasswordError)) {
+        showMessage('success-message');
+        loginForm.reset();
+      }
+    });
+
+    function showMessage(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.style.display = 'block';
+        setTimeout(() => el.style.display = 'none', 3000);
+      }
+    }
+  </script>
+</body>
+</html>

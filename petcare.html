@@ -1,0 +1,355 @@
+<html>
+    <head>
+        <style>
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+            
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Poppins', sans-serif;
+            }
+            
+            body {
+                background-color: #f9f9f9;
+                color: #333;
+                line-height: 1.6;
+            }
+            
+            .container {
+                width: 90%;
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 2rem 15px;
+            }
+            
+            .section-title {
+                text-align: center;
+                margin-bottom: 3rem;
+                position: relative;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+                color: #FF9800;
+                margin-bottom: 1rem;
+                display: inline-block;
+                position: relative;
+            }
+            
+            .section-title h2::after {
+                content: '';
+                position: absolute;
+                width: 60%;
+                height: 4px;
+                background: linear-gradient(90deg, #FF9800, transparent);
+                bottom: -10px;
+                left: 20%;
+                border-radius: 2px;
+            }
+            
+            .care-tips {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 2rem;
+                justify-content: center;
+            }
+            
+            .tip-card {
+                background-color: white;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+                width: 300px;
+                transition: all 0.4s ease;
+                opacity: 0;
+                transform: translateY(20px);
+                animation: fadeInUp 0.6s forwards;
+                animation-delay: calc(var(--order) * 0.1s);
+            }
+            
+            @keyframes fadeInUp {
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .tip-card:hover {
+                transform: translateY(-10px) !important;
+                box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            }
+            
+            .tip-icon {
+                height: 120px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: linear-gradient(135deg, #FF9800, #FF5722);
+                color: white;
+                font-size: 3.5rem;
+                transition: all 0.3s ease;
+            }
+            
+            .tip-card:hover .tip-icon {
+                transform: scale(1.1);
+            }
+            
+            .tip-content {
+                padding: 1.8rem;
+                position: relative;
+            }
+            
+            .tip-content h3 {
+                color: #FF9800;
+                margin-bottom: 1rem;
+                font-size: 1.4rem;
+                position: relative;
+                padding-bottom: 0.5rem;
+            }
+            
+            .tip-content h3::after {
+                content: '';
+                position: absolute;
+                width: 40px;
+                height: 3px;
+                background-color: #FF9800;
+                bottom: 0;
+                left: 0;
+                border-radius: 3px;
+            }
+            
+            .tip-content ul {
+                padding-left: 1.2rem;
+                list-style-type: none;
+            }
+            
+            .tip-content ul li {
+                margin-bottom: 0.8rem;
+                position: relative;
+                padding-left: 1.5rem;
+                transition: all 0.3s ease;
+            }
+            
+            .tip-content ul li:hover {
+                color: #FF5722;
+                transform: translateX(5px);
+            }
+            
+            .tip-content ul li::before {
+                content: '✓';
+                position: absolute;
+                left: 0;
+                color: #FF9800;
+                font-weight: bold;
+            }
+            
+            /* Floating animation for cards */
+            @keyframes float {
+                0%, 100% {
+                    transform: translateY(0);
+                }
+                50% {
+                    transform: translateY(-10px);
+                }
+            }
+            
+            /* Responsive adjustments */
+            @media (max-width: 768px) {
+                .section-title h2 {
+                    font-size: 2rem;
+                }
+                
+                .tip-card {
+                    width: 100%;
+                    max-width: 350px;
+                }
+            }
+            
+            /* Watermark style */
+            .watermark {
+                text-align: center;
+                margin-top: 3rem;
+                color: #aaa;
+                font-size: 0.9rem;
+            }
+            
+            /* Back to home link */
+            .back-to-home {
+                display: block;
+                text-align: center;
+                margin-top: 2rem;
+                color: #FF9800;
+                font-size: 1.1rem;
+                text-decoration: none;
+                transition: color 0.3s ease;
+                cursor: pointer;
+            }
+            
+            .back-to-home:active {
+                color: #8D6E63; /* Dusky color when clicked */
+            }
+            
+            .back-to-home:hover {
+                text-decoration: none;
+            }
+        </style>
+    </head>
+    <body>
+        <section id="pet-care" class="pet-care">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Essential Pet Care Tips</h2>
+                </div>
+                <div class="care-tips">
+                    <div class="tip-card" style="--order: 1">
+                        <div class="tip-icon">🐕</div>
+                        <div class="tip-content">
+                            <h3>Dog Care</h3>
+                            <ul>
+                                <li>Walk dogs early morning or late evening to avoid heat</li>
+                                <li>Keep them hydrated with fresh water always available</li>
+                                <li>Regular grooming helps manage shedding in humid climates</li>
+                                <li>Create indoor exercise options for monsoon season</li>
+                                <li>Schedule regular vet check-ups and vaccinations</li>
+                                <li>Consider doggy daycare if you work long hours</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-card" style="--order: 2">
+                        <div class="tip-icon">🐈</div>
+                        <div class="tip-content">
+                            <h3>Cat Care</h3>
+                            <ul>
+                                <li>Create vertical spaces in apartments for climbing</li>
+                                <li>Keep windows screened to prevent falls in high-rises</li>
+                                <li>Provide indoor litter boxes even for outdoor-access cats</li>
+                                <li>Regular play sessions prevent boredom in indoor cats</li>
+                                <li>Brush long-haired breeds more frequently in summer</li>
+                                <li>Consider air purifiers to minimize allergens</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-card" style="--order: 3">
+                        <div class="tip-icon">🐰</div>
+                        <div class="tip-content">
+                            <h3>Rabbit Care</h3>
+                            <ul>
+                                <li>Provide a spacious, secure area where your rabbit can move freely.</li>
+                                <li>Avoid wire-bottom cages; soft flooring is better for their feet.</li>
+                                <li>Brush regularly to prevent tangles.</li>
+                                <li>Schedule vet visits and vaccines.</li>
+                                <li>Trim their nails carefully when needed.</li>
+                                <li>Offer toys like chew sticks, tunnels, or even boxes for them to explore.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-card" style="--order: 4">
+                        <div class="tip-icon">🐟</div>
+                        <div class="tip-content">
+                            <h3>Fish Care</h3>
+                            <ul>
+                                <li>Provide proper lighting that mimics the fish's natural environment.</li>
+                                <li>Do not overfeed; remove uneaten food promptly to avoid water pollution.</li>
+                                <li>Replace filter media as per the manufacturer's instructions.</li>
+                                <li>Monitor fish behavior daily for signs of stress or illness.</li>
+                                <li>Avoid overcrowding the tank; follow the one-inch-per-gallon rule as a guideline.</li>
+                                <li>Test water parameters regularly for pH, ammonia, nitrites, and nitrates.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-card" style="--order: 5">
+                        <div class="tip-icon">🐦</div>
+                        <div class="tip-content">
+                            <h3>Bird Care</h3>
+                            <ul>
+                                <li>Avoid placing the cage in direct sunlight or drafts.</li>
+                                <li>Offer a cuttlebone for calcium and beak health.</li>
+                                <li>Provide bathing options with shallow water or a mist spray.</li>
+                                <li>Allow supervised out-of-cage time for exercise.</li>
+                                <li>Regularly check their feathers for signs of damage or disease.</li>
+                                <li>Provide climbing structures for active birds.</li>    
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-card" style="--order: 6">
+                        <div class="tip-icon">⚕️</div>
+                        <div class="tip-content">
+                            <h3>Healthcare</h3>
+                            <ul>
+                                <li>Maintain vaccination schedules</li>
+                                <li>Keep emergency vet contacts handy 24/7</li>
+                                <li>Get pet insurance to manage healthcare costs</li>
+                                <li>Learn basic pet first aid techniques</li>
+                                <li>Watch for signs of heatstroke during summer</li>
+                                <li>Follow parasite prevention protocols year-round</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="watermark">
+                    <p>❤️ Quality care for your beloved pets ❤️</p>
+                </div>
+                <a href="homepage.html" class="back-to-home">Back to Home</a>
+            </div>
+        </section>
+        
+        <script>
+            // Add interactive effects
+            document.addEventListener('DOMContentLoaded', function() {
+                const cards = document.querySelectorAll('.tip-card');
+                
+                // Add click effect
+                cards.forEach(card => {
+                    card.addEventListener('click', function() {
+                        this.classList.toggle('active');
+                    });
+                    
+                    // Add mouseenter/mouseleave effects
+                    card.addEventListener('mouseenter', function() {
+                        const icon = this.querySelector('.tip-icon');
+                        icon.style.transform = 'scale(1.1) rotate(5deg)';
+                    });
+                    
+                    card.addEventListener('mouseleave', function() {
+                        const icon = this.querySelector('.tip-icon');
+                        icon.style.transform = 'scale(1) rotate(0)';
+                    });
+                });
+                
+                // Animate list items on hover
+                const listItems = document.querySelectorAll('.tip-content li');
+                listItems.forEach(item => {
+                    item.addEventListener('mouseenter', function() {
+                        this.style.transform = 'translateX(5px)';
+                        this.style.color = '#FF5722';
+                    });
+                    
+                    item.addEventListener('mouseleave', function() {
+                        this.style.transform = 'translateX(0)';
+                        this.style.color = '';
+                    });
+                });
+                
+                // Add click effect for back-to-home link
+                const backToHome = document.querySelector('.back-to-home');
+                backToHome.addEventListener('mousedown', function() {
+                    this.style.color = '#8D6E63'; // Dusky color when mouse is down
+                });
+                
+                backToHome.addEventListener('mouseup', function() {
+                    this.style.color = '#FF9800'; // Orange color when mouse is released
+                });
+                
+                backToHome.addEventListener('mouseleave', function() {
+                    this.style.color = '#FF9800'; // Ensure it goes back to orange if mouse leaves while pressed
+                });
+            });
+        </script>
+     </body>
+</html>

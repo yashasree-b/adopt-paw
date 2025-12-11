@@ -1,0 +1,45 @@
+<div class="form-container">
+    <h2>Adoption Form</h2>
+    <form id="registration-form">
+      
+      <!-- First Name -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="first-name">First Name</label>
+          <input type="text" id="first-name" name="first-name" required />
+        </div>
+      </div>
+  
+      <!-- Last Name -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="last-name">Last Name</label>
+          <input type="text" id="last-name" name="last-name" required />
+        </div>
+      </div>
+  
+      <!-- Date of Birth -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="dob" required />
+        </div>
+      </div>
+  
+      <!-- Gender -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Gender</label>
+          <div class="gender-options">
+            <label><input type="radio" name="gender" value="male" required /> Male</label>
+            <label><input type="radio" name="gender" value="female" required /> Female</label>
+            <label><input type="radio" name="gender" value="other" required /> Other</label>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Rest of the form stays unchanged -->
+      <button class="submit-btn" type="submit">Submit</button>
+    </form>
+    <a href="homepage.html" class="back-to-home">Back to Home</a>
+  </div>

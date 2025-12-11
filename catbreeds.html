@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat Breeds</title>
+    <style>
+        
+        :root {
+            --primary: #ff914d;
+            --primary-dark: #e67e22;
+            --secondary: #822d27;
+            --light: #F7F3E9;
+            --dark: #333;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        
+        h1 {
+            color: var(--secondary);
+            margin: 20px 0;
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: var(--primary);
+            animation: growWidth 1.5s ease-out forwards;
+        }
+        
+        .filter-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            animation: fadeIn 1s ease-out;
+            transition: var(--transition);
+        }
+        
+        .filter-box:hover {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .input-box, .select-box {
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            width: 180px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        
+        .input-box:focus, .select-box:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 145, 77, 0.2);
+        }
+        
+        .breed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 0;
+            perspective: 1000px;
+        }
+        
+        .breed-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            transform-style: preserve-3d;
+            animation: fadeInUp 0.6s ease-out;
+            animation-fill-mode: both;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .breed-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .breed-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: var(--transition);
+            transform: scale(1);
+        }
+        
+        .breed-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .breed-card h2 {
+            margin: 15px 0 10px;
+            color: var(--dark);
+        }
+        
+        .breed-card p {
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        .price-tag {
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+        
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            transition: var(--transition);
+            margin-top: 12px;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(130, 45, 39, 0.3);
+        }
+        
+        .popup {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 350px;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        
+        .popup.active {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+        
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .popup-overlay.active {
+            opacity: 1;
+            display: block;
+        }
+        
+        .popup h2 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        .popup p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        
+        .popup button {
+            padding: 10px 20px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+        }
+        
+        .popup button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(130, 45, 39, 0.3);
+        }
+        
+        .no-results {
+            grid-column: 1 / -1;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            color: #d32f2f;
+            font-size: 1.2rem;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes growWidth {
+            from { width: 0; }
+            to { width: 50%; }
+        }
+        a.back-home {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #d77d31; /* Dusky orange color */
+            text-decoration: none;
+            font-size: 0.95em;
+            transition: color 0.3s ease;
+        }
+        
+        a.back-home:hover {
+            color: #b25e1c; /* Darker dusky orange on hover */
+            text-decoration: none; /* Explicitly remove underline on hover */
+        }
+        
+        /* Override any other styles that might be affecting the link */
+        .login .back-home, .signup .back-home {
+            color: #d77d31;
+        }
+        /* Apply staggered animation to cards */
+        .breed-card:nth-child(1) { animation-delay: 0.1s; }
+        .breed-card:nth-child(2) { animation-delay: 0.2s; }
+        .breed-card:nth-child(3) { animation-delay: 0.3s; }
+        .breed-card:nth-child(4) { animation-delay: 0.4s; }
+        .breed-card:nth-child(5) { animation-delay: 0.5s; }
+        .breed-card:nth-child(6) { animation-delay: 0.6s; }
+        .breed-card:nth-child(7) { animation-delay: 0.7s; }
+        .breed-card:nth-child(8) { animation-delay: 0.8s; }
+        .breed-card:nth-child(9) { animation-delay: 0.9s; }
+        .breed-card:nth-child(n+10) { animation-delay: 1s; }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .filter-box {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-group {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .input-box, .select-box {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            .back-home {
+                display: block;
+                text-align: center;
+                margin-top: 10px;
+                color: #e74c3c;
+                text-decoration: none;
+                font-size: 0.95em;
+                transition: color 0.3s;
+            }
+            a.back-home {
+                color: #e74c3c; /* Red color */
+                text-decoration: none;
+            }
+            .signup .back-home,.login .back-home {
+                color: #fff;
+            }
+            .login .back-home {
+                color: white;
+            } 
+            .back-home:hover {
+                color: #ccc;
+                text-decoration: none;
+            }
+        }
+        </style>
+</head>
+<body>
+    <h1>Cat Breeds</h1>
+    
+    
+    <div class="filter-box">
+        <div class="filter-group">
+            <label>Price (INR):</label>
+            <input type="number" id="priceFilter" placeholder="Enter max price" class="input-box">
+        </div>
+        
+        <div class="filter-group">
+            <label>City:</label>
+            <select id="cityFilter" class="select-box">
+                <option value="">All Cities</option>
+                <option value="Delhi">Delhi</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Bangalore">Bangalore</option>
+                <option value="Chennai">Chennai</option>
+                <option value="Hyderabad">Hyderabad</option>
+                <option value="Kolkata">Kolkata</option>
+                <option value="Pune">Pune</option>
+            </select>
+        </div>
+        
+        <div class="filter-group">
+            <label>Breed:</label>
+            <select id="breedFilter" class="select-box">
+                <option value="">All Breeds</option>
+            </select>
+        </div>
+        
+        <button class="btn" onclick="applyFilter()">Filter Cats</button>
+    </div>
+    
+    <div class="breed-grid" id="breedGrid"></div>
+    
+    <div id="popupOverlay" class="popup-overlay"></div>
+    <div id="popup" class="popup">
+        <h2 id="popupTitle"></h2>
+        <p id="popupInfo"></p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+    <a href="homepage.html" class="back-home">← Back to Home</a>
+    <script>
+        const breeds = {
+            "Siamese": { price: 50000, city: "Delhi", img:"C:\\Users\\yasha\\Desktop\\cat\\1.jpg", info: "Siamese cats are social & talkative." },
+            "Persian": { price: 60000, city: "Mumbai", img: "C:\\Users\\yasha\\Desktop\\cat\\2.jpg", info: "Persian cats are calm & affectionate." },
+            "Bengal": { price: 70000, city: "Chennai", img:"C:\\Users\\yasha\\Desktop\\cat\\3.jpg", info: "<strong>Age:</strong> 12-16 years<br><strong>Food:</strong> High-protein diet.<br><strong>Nature:</strong> Active & curious." },
+            "British Shorthair": { price: 65000, city: "Hyderabad", img: "C:\\Users\\yasha\\Desktop\\cat\\4.jpg", info: "<strong>Age:</strong> 14-20 years<br><strong>Food:</strong> Balanced diet.<br><strong>Nature:</strong> Loyal & affectionate." },
+            "Ragdoll": { price: 75000, city: "Delhi", img: "C:\\Users\\yasha\\Desktop\\cat\\5.jpg", info: "<strong>Age:</strong> 12-15 years<br><strong>Food:</strong> Balanced diet.<br><strong>Nature:</strong> Gentle & friendly." },
+            "Abyssinian": { price: 80000, city: "Mumbai", img: "C:\\Users\\yasha\\Desktop\\cat\\6.jpg", info: "<strong>Age:</strong> 14-15 years<br><strong>Food:</strong> Protein-rich diet.<br><strong>Nature:</strong> Active & playful." },
+            "Scottish Fold": { price: 70000, city: "Bangalore", img: "C:\\Users\\yasha\\Desktop\\cat\\7.jpg", info: "<strong>Age:</strong> 11-14 years<br><strong>Food:</strong> Balanced diet.<br><strong>Nature:</strong> Quiet & affectionate." },
+            "Sphynx": { price: 90000, city: "Chennai", img: "C:\\Users\\yasha\\Desktop\\cat\\8.jpg", info: "<strong>Age:</strong> 12-15 years<br><strong>Food:</strong> High-protein diet.<br><strong>Nature:</strong> Friendly & curious." },
+            "Turkish Van": { price: 85000, city: "Hyderabad", img: "C:\\Users\\yasha\\Desktop\\cat\\9.jpg", info: "<strong>Age:</strong> 12-17 years<br><strong>Food:</strong> Protein-rich diet.<br><strong>Nature:</strong> Playful & energetic." },
+            "Exotic Shorthair": { price: 72000, city: "Kolkata", img: "C:\\Users\\yasha\\Desktop\\cat\\10.jpg", info: "<strong>Age:</strong> 10-15 years<br><strong>Food:</strong> Balanced diet.<br><strong>Nature:</strong> Quiet & affectionate." },
+            "American Shorthair": { price: 60000, city: "Pune", img: "C:\\Users\\yasha\\Desktop\\cat\\11.jpg", info: "<strong>Age:</strong> 15-20 years<br><strong>Food:</strong> High-protein diet.<br><strong>Nature:</strong> Independent & active." },
+            "Russian Blue": { price: 78000, city: "Delhi", img: "C:\\Users\\yasha\\Desktop\\cat\\12.jpg", info: "<strong>Age:</strong> 15-20 years<br><strong>Food:</strong> Balanced diet.<br><strong>Nature:</strong> Calm & reserved." },
+            "Birman": { price: 75000, city: "Mumbai", img:"C:\\Users\\yasha\\Desktop\\cat\\13.jpg", info: "<strong>Age:</strong> 12-16 years<br><strong>Food:</strong> High-protein diet.<br><strong>Nature:</strong> Affectionate & friendly." },
+            "Himalayan": { price: 65000, city: "Bangalore", img:"C:\\Users\\yasha\\Desktop\\cat\\14.jpg", info: "<strong>Age:</strong> 12-15 years<br><strong>Food:</strong> Balanced diet.<br><strong>Nature:</strong> Calm & affectionate." },
+            "Oriental Shorthair": { price: 67000, city: "Chennai", img:"C:\\Users\\yasha\\Desktop\\cat\\15.jpg", info: "<strong>Age:</strong> 10-15 years<br><strong>Food:</strong> Protein-rich diet.<br><strong>Nature:</strong> Active & curious." },
+            "Devon Rex": { price: 70000, city: "Hyderabad", img: "C:\\Users\\yasha\\Desktop\\cat\\16.jpg", info: "<strong>Age:</strong> 12-18 years<br><strong>Food:</strong> High-protein diet.<br><strong>Nature:</strong> Playful & curious." },
+            "Manx": { price: 85000, city: "Kolkata", img: "C:\\Users\\yasha\\Desktop\\cat\\17.jpg", info: "<strong>Age:</strong> 12-14 years<br><strong>Food:</strong> Balanced diet.<br><strong>Nature:</strong> Playful & independent." },
+            "Burmese": { price: 72000, city: "Pune", img: "C:\\Users\\yasha\\Desktop\\cat\\18.jpg", info: "<strong>Age:</strong> 12-16 years<br><strong>Food:</strong> High-protein diet.<br><strong>Nature:</strong> Affectionate & social." },
+            "Japanese Bobtail": { price: 95000, city: "Delhi", img: "C:\\Users\\yasha\\Desktop\\cat\\19.jpg", info: "<strong>Age:</strong> 12-16 years<br><strong>Food:</strong> Balanced diet.<br><strong>Nature:</strong> Playful & intelligent." },
+            "Cornish Rex": { price: 72000, city: "Mumbai", img:"C:\\Users\\yasha\\Desktop\\cat\\20.jpg", info: "<strong>Age:</strong> 12-16 years<br><strong>Food:</strong> High-protein diet.<br><strong>Nature:</strong> Active & social." },
+            "Singapura": { price: 80000, city: "Bangalore", img:"C:\\Users\\yasha\\Desktop\\cat\\21.jpg", info: "<strong>Age:</strong> 11-15 years<br><strong>Food:</strong> Protein-rich diet.<br><strong>Nature:</strong> Curious & active." }
+        };
+        
+        function populateBreeds() {
+            const breedGrid = document.getElementById("breedGrid");
+            const breedSelect = document.getElementById("breedFilter");
+            breedGrid.innerHTML = "";
+            breedSelect.innerHTML = '<option value="">All Breeds</option>';
+            
+            // Add delay to create staggered animation effect
+            let delay = 0;
+            
+            Object.keys(breeds).forEach(breed => {
+                let option = document.createElement("option");
+                option.value = breed;
+                option.textContent = breed;
+                breedSelect.appendChild(option);
+                
+                let card = document.createElement("div");
+                card.classList.add("breed-card");
+                card.style.animationDelay = {delay};
+                delay += 0.1;
+                
+                card.innerHTML = `
+                    <img src="${breeds[breed].img}" alt="${breed}">
+                    <h2>${breed}</h2>
+                    <p class="price-tag">Price: ₹${breeds[breed].price.toLocaleString('en-IN')}</p>
+                    <p>City: ${breeds[breed].city}</p>
+                    <button class="btn" onclick="showPopup('${breed}')">Show Info</button>
+                `;
+                breedGrid.appendChild(card);
+            });
+        }
+        
+        function applyFilter() {
+            const price = document.getElementById("priceFilter").value;
+            const city = document.getElementById("cityFilter").value;
+            const breed = document.getElementById("breedFilter").value;
+            const breedGrid = document.getElementById("breedGrid");
+            breedGrid.innerHTML = "";
+            
+            let filteredBreeds = Object.keys(breeds).filter(b => {
+                return (price === "" || breeds[b].price <= price) && 
+                       (city === "" || breeds[b].city === city) && 
+                       (breed === "" || b === breed);
+            });
+            
+            if (filteredBreeds.length === 0) {
+                breedGrid.innerHTML = '<div class="no-results">No breeds match your filters. Please try different criteria.</div>';
+                return;
+            }
+            
+            // Add delay for staggered animation
+            let delay = 0;
+            
+            filteredBreeds.forEach(b => {
+                let card = document.createElement("div");
+                card.classList.add("breed-card");
+                card.style.animationDelay = {delay};
+                delay += 0.1;
+                
+                card.innerHTML = `
+                    <img src="${breeds[b].img}" alt="${b}">
+                    <h2>${b}</h2>
+                    <p class="price-tag">Price: ₹${breeds[b].price.toLocaleString('en-IN')}</p>
+                    <p>City: ${breeds[b].city}</p>
+                    <button class="btn" onclick="showPopup('${b}')">Show Info</button>
+                `;
+                breedGrid.appendChild(card);
+            });
+        }
+        
+        function showPopup(breed) {
+            document.getElementById("popupTitle").textContent = breed;
+            document.getElementById("popupInfo").innerHTML = breeds[breed].info;
+            document.getElementById("popupOverlay").classList.add("active");
+            document.getElementById("popup").classList.add("active");
+            document.getElementById("popup").style.display = "block";
+            document.getElementById("popupOverlay").style.display = "block";
+        }
+        
+        function closePopup() {
+            document.getElementById("popup").classList.remove("active");
+            document.getElementById("popupOverlay").classList.remove("active");
+            
+            setTimeout(() => {
+                document.getElementById("popup").style.display = "none";
+                document.getElementById("popupOverlay").style.display = "none";
+            }, 300);
+        }
+        
+        // Close popup when clicking overlay
+        document.getElementById("popupOverlay").addEventListener("click", closePopup);
+        
+        // Initialize
+        document.addEventListener("DOMContentLoaded", populateBreeds);
+    </script>
+</body>
+</html>

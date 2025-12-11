@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birds</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+    :root {
+      --primary-color: #ff914d;
+      --secondary-color: #822d27;
+      --background-color: #F7F3E9;
+      --card-color: #ffffff;
+      --text-color: #333333;
+      --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: var(--background-color);
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      color: var(--text-color);
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      color: var(--secondary-color);
+      position: relative;
+      display: inline-block;
+      animation: fadeIn 1s ease-out;
+    }
+
+    h1::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 25%;
+      width: 50%;
+      height: 3px;
+      background: var(--primary-color);
+      transform: scaleX(0);
+      animation: underlineExpand 1.5s forwards ease-out;
+    }
+
+    .filter-box {
+      background: var(--card-color);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      animation: slideDown 0.8s ease-out;
+    }
+
+    .filter-item {
+      display: flex;
+      align-items: center;
+      margin: 0 10px;
+    }
+
+    label {
+      font-weight: 500;
+      margin-right: 10px;
+    }
+
+    .input-box, .select-box {
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      width: 180px;
+      font-family: 'Poppins', sans-serif;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .input-box:focus, .select-box:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(255, 145, 77, 0.2);
+    }
+
+    .breed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      padding: 20px 10px;
+    }
+
+    .breed-card {
+      background: var(--card-color);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      position: relative;
+      animation: fadeIn 0.5s ease-out;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .breed-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .breed-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.5s ease;
+    }
+
+    .breed-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .breed-card h2 {
+      margin: 15px 0 10px;
+      color: var(--secondary-color);
+    }
+
+    .breed-card p {
+      color: #666;
+      margin: 5px 0;
+    }
+
+    .btn {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 10px rgba(255, 145, 77, 0.3);
+    }
+
+    .btn:hover {
+      background-color: var(--secondary-color);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(130, 45, 39, 0.4);
+    }
+
+    .popup, .popup-overlay {
+      display: none;
+    }
+
+    .popup.active, .popup-overlay.active {
+      display: block;
+    }
+
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--card-color);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      text-align: center;
+      width: 350px;
+      z-index: 100;
+    }
+
+    .popup-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 99;
+      backdrop-filter: blur(3px);
+    }
+
+    .popup h2 {
+      color: var(--secondary-color);
+      margin-top: 0;
+    }
+
+    .popup p {
+      margin: 20px 0;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .popup button {
+      padding: 10px 20px;
+      border: none;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      font-size: 18px;
+      color: #e74c3c;
+      background: rgba(231, 76, 60, 0.1);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes underlineExpand {
+      to { transform: scaleX(1); }
+    }
+
+    @media (max-width: 768px) {
+      .filter-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .filter-item {
+        margin: 5px 0;
+        justify-content: space-between;
+      }
+
+      .input-box, .select-box {
+        width: 60%;
+      }
+
+      .btn {
+        width: 100%;
+        margin-top: 15px;
+      }
+    }
+    .back-home {
+  display: block;
+  text-align: center;
+  margin-top: 10px;
+  color: #e74c3c;
+  text-decoration: none;
+  font-size: 0.95em;
+  transition: color 0.3s;
+}
+
+ .signup .back-home,
+.login .back-home {
+  color: #fff;
+}
+
+.login .back-home {
+  color: #573b8a;
+} 
+
+.back-home:hover {
+  color: #ccc;
+  text-decoration: none;
+}
+
+  </style>
+</head>
+<body>
+  <h1>Birds</h1>
+
+
+  <div class="filter-box">
+    <div class="filter-item">
+      <label>Price (INR):</label>
+      <input type="number" id="priceFilter" placeholder="Enter price" class="input-box">
+    </div>
+
+    <div class="filter-item">
+      <label>City:</label>
+      <select id="cityFilter" class="select-box">
+        <option value="">All Cities</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Kolkata">Kolkata</option>
+        <option value="Pune">Pune</option>
+      </select>
+    </div>
+
+    <div class="filter-item">
+      <label>Breed:</label>
+      <select id="breedFilter" class="select-box">
+        <option value="">All Breeds</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="applyFilter()">Filter Birds</button>
+  </div>
+
+  <div class="breed-grid" id="breedGrid"></div>
+
+  <div id="popupOverlay" class="popup-overlay" onclick="closePopup()"></div>
+  <div id="popup" class="popup">
+    <h2 id="popupTitle"></h2>
+    <p id="popupInfo"></p>
+    <button onclick="closePopup()">Close</button>
+  </div>
+
+  <script>
+    const breeds = {
+      "Cockatoo Parrot": {
+        price: 8000,
+        city: "Delhi",
+        img: "C:\\Users\\yasha\\Desktop\\cat\\1.2.jpg",
+        info: "Talkative, jolly bird named Polly. Age: 5 years. Eats nuts, seeds, fruits."
+      },
+      "Lovebirds": {
+        price: 25000,
+        city: "Bangalore",
+        img: "C:\\Users\\yasha\\Desktop\\cat\\2.2.jpg",
+        info: "Playful and cute duo. Age: 1 year. Eats seeds and veggies."
+      },
+      "Kakapo Parrot": {
+        price: 8000,
+        city: "Hyderabad",
+        img: "C:\\Users\\yasha\\Desktop\\cat\\3.2.jpg",
+        info: "Friendly bird named Papaya. Eats apples, carrots."
+      },
+      "Plain Parakeet": {
+        price: 14000,
+        city: "Mumbai",
+        img: "C:\\Users\\yasha\\Desktop\\cat\\4.2.jpg",
+        info: "Social bird named Bella. Eats fruits and quinoa."
+      },
+      "Four Horned Parakeet": {
+        price: 12000,
+        city: "Kolkata",
+        img: "C:\\Users\\yasha\\Desktop\\cat\\5.2.jpg",
+        info: "Energetic and intelligent. Eats corn and pellets."
+      },
+      "Scarlet Macaw": {
+        price: 18000,
+        city: "Pune",
+        img: "C:\\Users\\yasha\\Desktop\\cat\\6.2.jpg",
+        info: "Loving and gentle. Named Charlie. Age: 2 years."
+      },
+      "Hyacinth Macaw": {
+        price: 11000,
+        city: "Chennai",
+        img: "C:\\Users\\yasha\\Desktop\\cat\\7.2.jpg",
+        info: "Vibrant and social. Eats nuts and carrots."
+      },
+      "Budgies": {
+        price: 17000,
+        city: "Hyderabad",
+        img: "C:\\Users\\yasha\\Desktop\\cat\\8.2.jpg",
+        info: "Loving pair named Beaky and Feathers. Eats grains and fruits."
+      },
+    };
+    
+
+
+    function populateBreeds() {
+      const breedGrid = document.getElementById("breedGrid");
+      const breedSelect = document.getElementById("breedFilter");
+      breedGrid.innerHTML = "";
+      breedSelect.innerHTML = '<option value="">All Breeds</option>';
+
+      Object.keys(breeds).forEach((breed, index) => {
+        const bird = breeds[breed];
+        breedSelect.innerHTML += `<option value="${breed}">${breed}</option>`;
+
+        const card = document.createElement("div");
+        card.className = "breed-card";
+        card.innerHTML = `
+          <img src="${bird.img}" alt="${breed}">
+          <h2>${breed}</h2>
+          <p><strong>Price:</strong> ₹${bird.price}</p>
+          <p><strong>City:</strong> ${bird.city}</p>
+          <button class="btn" onclick="showPopup('${breed}')">View Details</button>
+        `;
+        breedGrid.appendChild(card);
+      });
+    }
+
+    function applyFilter() {
+      const price = document.getElementById("priceFilter").value;
+      const city = document.getElementById("cityFilter").value;
+      const breed = document.getElementById("breedFilter").value;
+      const breedGrid = document.getElementById("breedGrid");
+      breedGrid.innerHTML = "";
+
+      let found = false;
+
+      Object.keys(breeds).forEach(b => {
+        const bird = breeds[b];
+        if ((price === "" || bird.price <= price) &&
+            (city === "" || bird.city === city) &&
+            (breed === "" || b === breed)) {
+          found = true;
+
+          const card = document.createElement("div");
+          card.className = "breed-card";
+          card.innerHTML = `
+            <img src="${bird.img}" alt="${b}">
+            <h2>${b}</h2>
+            <p><strong>Price:</strong> ₹${bird.price}</p>
+            <p><strong>City:</strong> ${bird.city}</p>
+            <button class="btn" onclick="showPopup('${b}')">View Details</button>
+          `;
+          breedGrid.appendChild(card);
+        }
+      });
+
+      if (!found) {
+        breedGrid.innerHTML = `
+          <div class="no-results">
+            <p>No birds match your search criteria.</p>
+            <button class="btn" onclick="resetFilters()">Reset Filters</button>
+          </div>
+        `;
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById("priceFilter").value = "";
+      document.getElementById("cityFilter").value = "";
+      document.getElementById("breedFilter").value = "";
+      populateBreeds();
+    }
+
+    function showPopup(breed) {
+      document.getElementById("popupTitle").textContent = breed;
+      document.getElementById("popupInfo").textContent = breeds[breed].info;
+      document.getElementById("popup").classList.add("active");
+      document.getElementById("popupOverlay").classList.add("active");
+    }
+
+    function closePopup() {
+      document.getElementById("popup").classList.remove("active");
+      document.getElementById("popupOverlay").classList.remove("active");
+    }
+
+    document.addEventListener("DOMContentLoaded", populateBreeds);
+  </script>
+  <a href="homepage.html" class="back-home">← Back to Home</a>
+</body>
+</html>
